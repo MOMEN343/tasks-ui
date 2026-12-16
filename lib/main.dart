@@ -22,7 +22,7 @@ class MyApp extends ConsumerWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: AppStrings.projectTitle,
-      theme: AppTheme.khayati,
+      theme: AppTheme.joud,
       routerConfig: router,
     );
   }

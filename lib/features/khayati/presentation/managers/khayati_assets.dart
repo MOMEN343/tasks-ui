@@ -16,6 +16,4 @@ abstract final class KhayatiAssets {
     khayatiOnboarding2,
     khayatiOnboarding3,
   ];
-
-  
 }
