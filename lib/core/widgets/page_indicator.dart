@@ -32,7 +32,9 @@ class PageIndicator extends StatelessWidget {
                 color: isActive
                     ? Theme.of(context).colorScheme.primary
                     : AppColors.pageIndicatorInactive,
-                borderRadius: BorderRadius.circular(AppDimensions.pageIndicatorBorderRadius),
+                borderRadius: BorderRadius.circular(
+                  AppDimensions.pageIndicatorBorderRadius,
+                ),
               ),
             ),
           );
