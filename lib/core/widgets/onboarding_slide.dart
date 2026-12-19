@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:tasks_ui/core/managers/app_button_styles.dart';
 import 'package:tasks_ui/core/managers/app_dimensions.dart';
@@ -87,9 +86,7 @@ class OnboardingSlide extends StatelessWidget {
                     )
                   : null,
             ),
-            const SizedBox(
-              height: AppDimensions.onboardingBottomSpacing,
-            ),
+            const SizedBox(height: AppDimensions.onboardingBottomSpacing),
           ],
         );
       },

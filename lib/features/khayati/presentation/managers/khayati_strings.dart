@@ -14,11 +14,5 @@ abstract final class KhayatiStrings {
     'اختاري خياطين ومحلات بتقييمات حقيقية ونظام رتب يضمن لك الجودة والالتزام بالمواعيد—لأن الفخامة تبدأ من الثقة',
   ];
 
-  static const List<String> onboardingButtonLabels = [
-    'التالي',
-    'التالي',
-    'ابدأ الآن',
-  ];
-
   static const String login = 'تسجيل الدخول!';
 }
