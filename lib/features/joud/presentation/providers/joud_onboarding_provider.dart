@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasks_ui/features/joud/presentation/controllers/joud_onboarding_controller.dart';
+import 'package:tasks_ui/core/controllers/onboarding_controller.dart';
 
-final joudOnboardingProvider = NotifierProvider<JoudOnboardingController, int>(
-  JoudOnboardingController.new,
+final joudOnboardingProvider = NotifierProvider<OnboardingController, int>(
+  OnboardingController.new,
 );

@@ -5,7 +5,6 @@ import 'package:tasks_ui/features/joud/presentation/providers/joud_splash_provid
 import 'package:tasks_ui/features/joud/presentation/screens/joud_splash_screen.dart';
 import 'package:tasks_ui/features/khayati/presentation/pages/onboarding_page.dart';
 import 'package:tasks_ui/features/khayati/presentation/providers/splash_provider.dart';
-import 'package:tasks_ui/features/khayati/presentation/screens/onboarding_screen.dart';
 import 'package:tasks_ui/features/khayati/presentation/screens/splash_screen.dart';
 
 abstract final class AppRoutes {

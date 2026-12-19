@@ -14,11 +14,7 @@ abstract final class JoudStrings {
     'استمتع باكتشاف أطباق جاهزة يومياً من أفضل الشيفات… وجبات محضّرة بعناية، بكميات محدودة، ومواعيد تسليم دقيقة—اطلب قبل نفاد الكمية واستمتع بتجربة فريدة.',
   ];
 
-  static const List<String> onboardingButtonLabels = [
-    'التالي',
-    'التالي',
-    'ابدأ الآن',
-  ];
+
 
   static const String login = 'تسجيل الدخول!';
 }

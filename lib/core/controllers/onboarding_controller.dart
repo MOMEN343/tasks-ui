@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasks_ui/core/managers/app_durations.dart';
-import 'package:tasks_ui/features/khayati/presentation/managers/khayati_onboarding_config.dart';
+import 'package:tasks_ui/core/managers/app_onboarding_config.dart';
 
 class OnboardingController extends Notifier<int> {
   late final PageController pageController;
@@ -20,7 +20,7 @@ class OnboardingController extends Notifier<int> {
   }
 
   Future<void> goToNextPage() async {
-    final lastPage = KhayatiOnboardingConfig.pageCount - 1;
+    final lastPage = AppOnboardingConfig.pageCount - 1;
     if (state < lastPage) {
       await pageController.nextPage(
         duration: AppDurations.onboardingPageTransition,
