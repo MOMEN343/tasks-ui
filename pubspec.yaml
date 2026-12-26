@@ -66,6 +66,7 @@ flutter:
     - assets/images/khayati/onboarding/
     - assets/images/joud/logo/
     - assets/images/joud/onboarding/
+    - assets/images/joud/home/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
