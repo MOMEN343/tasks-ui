@@ -6,32 +6,7 @@ import 'package:tasks_ui/features/joud/presentation/managers/joud_home_icons.dar
 import 'package:tasks_ui/features/joud/presentation/managers/joud_home_text_styles.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:tasks_ui/features/joud/presentation/managers/joud_assets.dart';
-
-class JoudDishItem {
-  const JoudDishItem({
-    required this.name,
-    required this.category,
-    required this.description,
-    required this.imagePath,
-    required this.price,
-    required this.distance,
-    required this.deliveryFee,
-    this.oldPrice,
-    this.discount,
-    this.onPressed,
-  });
-
-  final String name;
-  final String category;
-  final String description;
-  final String imagePath;
-  final String price;
-  final String distance;
-  final String deliveryFee;
-  final String? oldPrice;
-  final String? discount;
-  final VoidCallback? onPressed;
-}
+import 'package:tasks_ui/features/joud/presentation/models/joud_dish_item.dart';
 
 class JoudHomeDishes extends StatelessWidget {
   const JoudHomeDishes({super.key, required this.items});

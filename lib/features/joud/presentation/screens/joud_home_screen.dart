@@ -8,66 +8,22 @@ import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_chefs
 import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_dishes.dart';
 import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_kitchens.dart';
 import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_map_banner.dart';
+import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_section.dart';
 import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_section_header.dart';
 import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_order_tracking.dart';
 import 'package:tasks_ui/features/joud/presentation/widgets/home/joud_home_quick_actions.dart';
+import 'package:tasks_ui/features/joud/presentation/models/joud_home_actions.dart';
+import 'package:tasks_ui/features/joud/presentation/models/joud_home_view_data.dart';
 
 class JoudHomeScreen extends StatelessWidget {
-  final List<JoudKitchenItem> kitchens;
-  final List<JoudChefItem> chefs;
-  final List<JoudDishItem> bestDishes;
-  final List<JoudDishItem> discountDishes;
-  final VoidCallback? onDiscoverPressed;
-  final VoidCallback? onMoreChefsPressed;
-  final VoidCallback? onMoreDishesPressed;
-  final VoidCallback? onMoreDiscountsPressed;
-  final String userName;
-  final String pointsText;
-  final String readyDescription;
-  final String customDescription;
-  final String readyActionLabel;
-  final String customActionLabel;
-  final ImageProvider? profileImage;
-
-  final VoidCallback? onLocationPressed;
-  final VoidCallback? onNotificationsPressed;
-  final VoidCallback? onPointsPressed;
-  final ValueChanged<String>? onSearchChanged;
-  final VoidCallback? onSearchPressed;
-  final VoidCallback? onFilterPressed;
-  final VoidCallback? onReadyPressed;
-  final VoidCallback? onCustomPressed;
-
-  final String orderNumber;
-  final String orderDateTime;
   const JoudHomeScreen({
     super.key,
-    required this.kitchens,
-    required this.chefs,
-    required this.bestDishes,
-    required this.discountDishes,
-    this.onDiscoverPressed,
-    this.onMoreChefsPressed,
-    this.onMoreDishesPressed,
-    this.onMoreDiscountsPressed,
-    required this.userName,
-    required this.pointsText,
-    required this.readyDescription,
-    required this.customDescription,
-    required this.readyActionLabel,
-    required this.customActionLabel,
-    this.profileImage,
-    this.onLocationPressed,
-    this.onNotificationsPressed,
-    this.onPointsPressed,
-    this.onSearchChanged,
-    this.onSearchPressed,
-    this.onFilterPressed,
-    this.onReadyPressed,
-    this.onCustomPressed,
-    required this.orderNumber,
-    required this.orderDateTime,
+    required this.data,
+    this.actions = const JoudHomeActions(),
   });
+
+  final JoudHomeViewData data;
+  final JoudHomeActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -79,15 +35,15 @@ class JoudHomeScreen extends StatelessWidget {
           child: Column(
             children: [
               JoudHomeHeader(
-                userName: userName,
-                pointsText: pointsText,
-                profileImage: profileImage,
-                onLocationPressed: onLocationPressed,
-                onNotificationsPressed: onNotificationsPressed,
-                onPointsPressed: onPointsPressed,
-                onSearchChanged: onSearchChanged,
-                onSearchPressed: onSearchPressed,
-                onFilterPressed: onFilterPressed,
+                userName: data.userName,
+                pointsText: data.pointsText,
+                profileImage: data.profileImage,
+                onLocationPressed: actions.onLocationPressed,
+                onNotificationsPressed: actions.onNotificationsPressed,
+                onPointsPressed: actions.onPointsPressed,
+                onSearchChanged: actions.onSearchChanged,
+                onSearchPressed: actions.onSearchPressed,
+                onFilterPressed: actions.onFilterPressed,
               ),
               Transform.translate(
                 offset: const Offset(
@@ -95,102 +51,58 @@ class JoudHomeScreen extends StatelessWidget {
                   -JoudHomeDimensions.quickActionsFloatingOffset,
                 ),
                 child: JoudHomeQuickActions(
-                  readyDescription: readyDescription,
-                  customDescription: customDescription,
-                  readyActionLabel: readyActionLabel,
-                  customActionLabel: customActionLabel,
-                  onReadyPressed: onReadyPressed,
-                  onCustomPressed: onCustomPressed,
+                  readyDescription: JoudStrings.readyDishesDescription,
+                  customDescription: JoudStrings.customOrderDescription,
+                  readyActionLabel: JoudStrings.readyDishesAction,
+                  customActionLabel: JoudStrings.customOrderAction,
+                  onReadyPressed: actions.onReadyPressed,
+                  onCustomPressed: actions.onCustomPressed,
                 ),
               ),
 
               const SizedBox(height: JoudHomeDimensions.sectionSpacing),
               JoudHomeOrderTracking(
-                orderNumber: orderNumber,
-                orderDateTime: orderDateTime,
+                orderNumber: data.orderNumber,
+                orderDateTime: data.orderDateTime,
               ),
               const SizedBox(height: JoudHomeDimensions.sectionSpacing),
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: JoudHomeDimensions.horizontalPadding,
                 ),
-                child: JoudHomeMapBanner(onDiscover: onDiscoverPressed),
+                child: JoudHomeMapBanner(onDiscover: actions.onDiscoverPressed),
               ),
               const SizedBox(height: JoudHomeDimensions.sectionSpacing),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: JoudHomeDimensions.horizontalPadding,
+              JoudHomeSection(
+                header: Text(
+                  JoudStrings.kitchens,
+                  style: JoudHomeTextStyles.sectionTitle,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      JoudStrings.kitchens,
-                      style: JoudHomeTextStyles.sectionTitle,
-                    ),
-                    const SizedBox(
-                      height: JoudHomeDimensions.sectionHeaderSpacing,
-                    ),
-                    JoudHomeKitchens(items: kitchens),
-                  ],
-                ),
+                child: JoudHomeKitchens(items: data.kitchens),
               ),
               const SizedBox(height: JoudHomeDimensions.sectionSpacing),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: JoudHomeDimensions.horizontalPadding,
+              JoudHomeSection(
+                header: JoudHomeSectionHeader(
+                  title: JoudStrings.topChefs,
+                  onSeeMore: actions.onMoreChefsPressed,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    JoudHomeSectionHeader(
-                      title: JoudStrings.topChefs,
-                      onSeeMore: onMoreChefsPressed,
-                    ),
-                    const SizedBox(
-                      height: JoudHomeDimensions.sectionHeaderSpacing,
-                    ),
-                    JoudHomeChefs(items: chefs),
-                  ],
-                ),
+                child: JoudHomeChefs(items: data.chefs),
               ),
               const SizedBox(height: JoudHomeDimensions.sectionSpacing),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: JoudHomeDimensions.horizontalPadding,
+              JoudHomeSection(
+                header: JoudHomeSectionHeader(
+                  title: JoudStrings.bestDishes,
+                  onSeeMore: actions.onMoreDishesPressed,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    JoudHomeSectionHeader(
-                      title: JoudStrings.bestDishes,
-                      onSeeMore: onMoreDishesPressed,
-                    ),
-                    const SizedBox(
-                      height: JoudHomeDimensions.sectionHeaderSpacing,
-                    ),
-                    JoudHomeDishes(items: bestDishes),
-                  ],
-                ),
+                child: JoudHomeDishes(items: data.bestDishes),
               ),
               const SizedBox(height: JoudHomeDimensions.sectionSpacing),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: JoudHomeDimensions.horizontalPadding,
+              JoudHomeSection(
+                header: JoudHomeSectionHeader(
+                  title: JoudStrings.joudDiscounts,
+                  onSeeMore: actions.onMoreDiscountsPressed,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    JoudHomeSectionHeader(
-                      title: JoudStrings.joudDiscounts,
-                      onSeeMore: onMoreDiscountsPressed,
-                    ),
-                    const SizedBox(
-                      height: JoudHomeDimensions.sectionHeaderSpacing,
-                    ),
-                    JoudHomeDishes(items: discountDishes),
-                  ],
-                ),
+                child: JoudHomeDishes(items: data.discountDishes),
               ),
               const SizedBox(height: JoudHomeDimensions.sectionSpacing),
             ],
