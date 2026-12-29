@@ -7,30 +7,7 @@ import 'package:tasks_ui/features/joud/presentation/managers/joud_home_dimension
 import 'package:tasks_ui/features/joud/presentation/managers/joud_home_icons.dart';
 import 'package:tasks_ui/features/joud/presentation/managers/joud_home_text_styles.dart';
 import 'package:tasks_ui/features/joud/presentation/managers/joud_strings.dart';
-
-class JoudChefItem {
-  const JoudChefItem({
-    required this.name,
-    required this.specialty,
-    required this.badge,
-    required this.rating,
-    required this.imagePath,
-    required this.dishName,
-    required this.dishCategory,
-    required this.dishImagePath,
-    this.onPressed,
-  });
-
-  final String name;
-  final String specialty;
-  final String badge;
-  final String rating;
-  final String imagePath;
-  final String dishName;
-  final String dishCategory;
-  final String dishImagePath;
-  final VoidCallback? onPressed;
-}
+import 'package:tasks_ui/features/joud/presentation/models/joud_chef_item.dart';
 
 class JoudHomeChefs extends StatelessWidget {
   const JoudHomeChefs({super.key, required this.items});
